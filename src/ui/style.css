@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #17394a; color: #eef3ef; }
+main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+h1 { font-size: 1.1rem; margin: 0; flex: 1; display: flex; gap: 10px; align-items: center; }
+#swatch { width: 18px; height: 18px; border-radius: 4px; border: 2px solid #fff; flex: none; }
+button { font: inherit; padding: 8px 14px; border: 0; border-radius: 6px; background: #eef3ef; color: #17394a; cursor: pointer; }
+#map { display: block; width: 100%; max-height: 75vh; margin: 12px 0; }
+.hex { cursor: pointer; }
+.hex polygon { stroke: #17394a; stroke-width: 1.5; }
+.hex .highlight { fill: #fff; fill-opacity: 0.38; stroke: #fff; }
+.tree { fill: #1f4a2b; }
+.trunk { fill: #4a3020; }
+.capital { pointer-events: none; }
+.capital path { fill: #fff; stroke: #222; }
+.capital text { font-size: 11px; font-weight: 700; text-anchor: middle; fill: #111; stroke: #fff; stroke-width: 3; paint-order: stroke; }
+footer { display: flex; justify-content: space-between; gap: 12px; }
+#seed { opacity: 0.7; white-space: nowrap; }
