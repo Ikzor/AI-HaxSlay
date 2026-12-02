@@ -1,28 +1,73 @@
 import type { GameConfig } from '../config/gameConfig';
 import { generateMap } from './map';
 import { createRandom } from './random';
-import { createTerritories, income } from './territories';
+import { createTerritories, income, upkeep } from './territories';
+import { growTrees } from './trees';
 import type { GameState } from './types';
 
 export function newGame(cfg: GameConfig, seed: number): GameState {
   const hexes = generateMap(cfg, createRandom(seed));
-  const state = {
+  const state: GameState = {
     hexes,
     territories: createTerritories(hexes, cfg),
     currentPlayer: 0,
     round: 1,
+    random: (seed ^ 0x9e3779b9) >>> 0,
+    notices: [],
   };
   return startTurn(state, cfg);
 }
 
-/** Begin van een beurt: de speler ontvangt inkomen en zijn eenheden mogen weer. */
+/**
+ * Begin van een beurt, in deze volgorde:
+ * 1. graven van de vorige keer worden bomen
+ * 2. inkomen
+ * 3. onderhoud; kan een gebied dat niet betalen, dan sterven al zijn eenheden (graven)
+ * 4. eenheden mogen weer handelen
+ */
 function startTurn(state: GameState, cfg: GameConfig): GameState {
   const next = structuredClone(state);
-  for (const t of next.territories) {
-    if (t.owner === next.currentPlayer) t.money += income(t, next.hexes, cfg);
+  const me = next.currentPlayer;
+  next.notices = [];
+
+  if (cfg.rules.graves) {
+    for (const hex of next.hexes.values()) {
+      if (hex.owner === me && hex.grave) {
+        delete hex.grave;
+        hex.tree = true;
+      }
+    }
   }
+
+  for (const t of next.territories) {
+    if (t.owner !== me) continue;
+    t.money += income(t, next.hexes, cfg);
+  }
+
+  if (cfg.rules.upkeep) {
+    for (const t of next.territories) {
+      if (t.owner !== me) continue;
+      const units = t.hexes.filter((k) => next.hexes.get(k)!.piece?.type === 'unit');
+      if (units.length === 0) continue;
+      const wages = upkeep(t, next.hexes, cfg);
+      if (t.capital && t.money >= wages) {
+        t.money -= wages;
+        continue;
+      }
+      for (const k of units) {
+        const hex = next.hexes.get(k)!;
+        delete hex.piece;
+        if (cfg.rules.graves) hex.grave = true;
+      }
+      const count = units.length === 1 ? '1 eenheid' : `${units.length} eenheden`;
+      next.notices.push(
+        `${cfg.players[me].name}: ${count} gestorven, het gebied kon het onderhoud niet betalen.`,
+      );
+    }
+  }
+
   for (const hex of next.hexes.values()) {
-    if (hex.owner === next.currentPlayer && hex.piece?.type === 'unit') hex.piece.moved = false;
+    if (hex.owner === me && hex.piece?.type === 'unit') hex.piece.moved = false;
   }
   return next;
 }
@@ -31,11 +76,18 @@ function startTurn(state: GameState, cfg: GameConfig): GameState {
 export function endTurn(state: GameState, cfg: GameConfig): GameState {
   const alive = new Set([...state.hexes.values()].map((h) => h.owner));
   let { currentPlayer, round } = state;
+  let newRound = false;
   do {
     currentPlayer = (currentPlayer + 1) % cfg.players.length;
-    if (currentPlayer === 0) round++;
+    if (currentPlayer === 0) {
+      round++;
+      newRound = true;
+    }
   } while (!alive.has(currentPlayer));
-  return startTurn({ ...state, currentPlayer, round }, cfg);
+
+  let next: GameState = { ...state, currentPlayer, round };
+  if (newRound && cfg.rules.treeGrowth) next = growTrees(next, cfg);
+  return startTurn(next, cfg);
 }
 
 /** De winnaar bezit het hele eiland. */

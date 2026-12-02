@@ -7,18 +7,41 @@
   </head>
   <body>
     <main>
-      <header>
-        <h1><span id="swatch"></span><span id="turn"></span></h1>
-        <button id="end-turn">Beurt beëindigen</button>
-        <button id="new-map">Nieuwe kaart</button>
+      <header id="banner">
+        <div>
+          <div id="banner-name"></div>
+          <div id="banner-sub"></div>
+        </div>
+        <div class="actions">
+          <button id="undo">Ongedaan maken</button>
+          <button id="end-turn">Beurt beëindigen</button>
+        </div>
       </header>
-      <nav>
-        <button id="buy-unit"></button>
-        <button id="buy-castle"></button>
-        <button id="undo">Ongedaan maken</button>
-      </nav>
-      <svg id="map"></svg>
-      <footer><span id="info"></span><span id="seed"></span></footer>
+      <p id="notices"></p>
+      <div class="layout">
+        <svg id="map"></svg>
+        <aside>
+          <section class="card">
+            <h2>Deze beurt</h2>
+            <button class="todo" id="todo-units"></button>
+            <button class="todo" id="todo-buy"></button>
+            <p id="todo-hint"></p>
+          </section>
+          <section class="card">
+            <h2>Gebied</h2>
+            <div id="area"></div>
+            <div class="buy">
+              <button id="buy-unit"></button>
+              <button id="buy-castle"></button>
+            </div>
+            <p id="buy-hint"></p>
+          </section>
+          <div class="meta">
+            <button id="new-map">Nieuwe kaart</button>
+            <span id="seed"></span>
+          </div>
+        </aside>
+      </div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

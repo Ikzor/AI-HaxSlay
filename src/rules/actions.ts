@@ -27,7 +27,7 @@ export function unitTargets(
   strength: number,
 ): Set<string> {
   const targets = new Set<string>();
-  const mayAttack = cfg.attackInFirstRound || state.round > 1;
+  const mayAttack = cfg.rules.attackInFirstRound || state.round > 1;
 
   for (const k of from.hexes) {
     const hex = state.hexes.get(k)!;
@@ -54,7 +54,7 @@ export function castleTargets(state: GameState, from: Territory): Set<string> {
   return new Set(
     from.hexes.filter((k) => {
       const hex = state.hexes.get(k)!;
-      return k !== from.capital && !hex.tree && !hex.piece;
+      return k !== from.capital && !hex.tree && !hex.piece && !hex.grave;
     }),
   );
 }
@@ -79,6 +79,7 @@ function place(
   const moved = attack || hex.tree;
   hex.owner = from.owner;
   hex.tree = false;
+  delete hex.grave;
   hex.piece = { type: 'unit', strength, moved };
   if (attack) state.territories = updateTerritories(state.territories, state.hexes, cfg);
 }
@@ -105,13 +106,24 @@ export function moveUnit(state: GameState, cfg: GameConfig, from: string, to: st
   return next;
 }
 
-export function buyUnit(state: GameState, cfg: GameConfig, at: string, to: string): GameState {
+/** Koopt een eenheid van sterkte 'level' (1 = boer). Kosten: level keer de prijs van een boer. */
+export function buyUnit(
+  state: GameState,
+  cfg: GameConfig,
+  at: string,
+  to: string,
+  level = 1,
+): GameState {
+  if (!Number.isInteger(level) || level < 1 || level > cfg.unitNames.length) {
+    throw new Error('Onbekend niveau.');
+  }
   const next = structuredClone(state);
   const territory = ownTerritory(next, at);
-  if (!territory.capital || territory.money < cfg.unitCost) throw new Error('Niet genoeg goud.');
-  if (!unitTargets(next, cfg, territory, 1).has(to)) throw new Error('Daar kan de boer niet heen.');
-  territory.money -= cfg.unitCost;
-  place(next, cfg, territory, 1, to);
+  const cost = cfg.unitCost * level;
+  if (!territory.capital || territory.money < cost) throw new Error('Niet genoeg goud.');
+  if (!unitTargets(next, cfg, territory, level).has(to)) throw new Error('Daar kan deze eenheid niet heen.');
+  territory.money -= cost;
+  place(next, cfg, territory, level, to);
   return next;
 }
 

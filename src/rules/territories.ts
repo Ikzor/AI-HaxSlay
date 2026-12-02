@@ -87,6 +87,7 @@ export function updateTerritories(
     const hex = hexes.get(capital)!;
     hex.tree = false;
     delete hex.piece;
+    delete hex.grave;
     return { owner, hexes: group, capital, money: 0 };
   });
 }
@@ -98,4 +99,13 @@ export function territoryAt(territories: Territory[], hexKey: string): Territory
 export function income(t: Territory, hexes: Map<string, Hex>, cfg: GameConfig): number {
   if (!t.capital) return 0;
   return t.hexes.filter((k) => !hexes.get(k)!.tree).length * cfg.incomePerHex;
+}
+
+/** Onderhoud per beurt voor alle eenheden in dit gebied. */
+export function upkeep(t: Territory, hexes: Map<string, Hex>, cfg: GameConfig): number {
+  if (!cfg.rules.upkeep) return 0;
+  return t.hexes.reduce((sum, k) => {
+    const piece = hexes.get(k)!.piece;
+    return piece?.type === 'unit' ? sum + cfg.wages[piece.strength - 1] : sum;
+  }, 0);
 }

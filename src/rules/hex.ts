@@ -1,6 +1,6 @@
 export const key = (q: number, r: number): string => `${q},${r}`;
 
-const DIRECTIONS = [
+export const DIRECTIONS = [
   [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1],
 ] as const;
 
