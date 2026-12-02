@@ -26,3 +26,8 @@ button.active { background: #ffd95e; }
 .capital text { font-size: 11px; font-weight: 700; text-anchor: middle; fill: #111; stroke: #fff; stroke-width: 3; paint-order: stroke; }
 footer { display: flex; justify-content: space-between; gap: 12px; }
 #seed { opacity: 0.7; white-space: nowrap; }
+.palm { fill: #3f8f4a; stroke: #1f4a2b; stroke-width: 1; }
+.palm-trunk { stroke: #6b4a2b; stroke-width: 3; stroke-linecap: round; }
+.grave { fill: #c9ccd1; stroke: #222; stroke-width: 1.5; }
+.grave-cross { stroke: #222; stroke-width: 1.5; fill: none; }
+#notices { margin: 8px 0 0; min-height: 1.3em; color: #ffd95e; }

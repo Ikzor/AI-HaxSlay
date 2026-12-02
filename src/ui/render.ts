@@ -1,5 +1,6 @@
 import type { GameConfig } from '../config/gameConfig';
 import { territoryAt } from '../rules/territories';
+import { isCoast } from '../rules/trees';
 import type { GameState, Hex } from '../rules/types';
 
 const SIZE = 24;
@@ -21,6 +22,28 @@ function add(parent: Element, tag: string, attrs: Record<string, string | number
   for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, String(value));
   parent.appendChild(el);
   return el;
+}
+
+function drawPalm(g: Element, x: number, y: number): void {
+  add(g, 'line', { class: 'palm-trunk', x1: x - 1, y1: y + 11, x2: x + 2, y2: y - 3 });
+  for (const angle of [-40, 0, 40]) {
+    add(g, 'ellipse', {
+      class: 'palm',
+      cx: x + 2,
+      cy: y - 4,
+      rx: 10,
+      ry: 3.2,
+      transform: `rotate(${angle} ${x + 2} ${y - 3})`,
+    });
+  }
+}
+
+function drawGrave(g: Element, x: number, y: number): void {
+  add(g, 'path', {
+    class: 'grave',
+    d: `M${x - 6} ${y + 10}V${y - 3}A6 6 0 0 1 ${x + 6} ${y - 3}V${y + 10}Z`,
+  });
+  add(g, 'path', { class: 'grave-cross', d: `M${x} ${y - 4}V${y + 4}M${x - 3} ${y - 1}H${x + 3}` });
 }
 
 export function renderMap(
@@ -52,10 +75,13 @@ export function renderMap(
     if (chosen?.hexes.includes(k)) {
       add(g, 'polygon', { points: corners(x, y), class: 'highlight' });
     }
-    if (hex.tree) {
+    if (hex.tree && isCoast(state.hexes, hex)) {
+      drawPalm(g, x, y);
+    } else if (hex.tree) {
       add(g, 'path', { class: 'tree', d: `M${x} ${y - 13}L${x + 10} ${y + 7}H${x - 10}Z` });
       add(g, 'rect', { class: 'trunk', x: x - 2, y: y + 7, width: 4, height: 5 });
     }
+    if (hex.grave) drawGrave(g, x, y);
     const piece = hex.piece;
     if (piece?.type === 'castle') {
       add(g, 'path', {
@@ -68,7 +94,8 @@ export function renderMap(
       const classes = ['unit', ready ? 'ready' : '', held === k ? 'held' : ''].join(' ');
       add(g, 'circle', { class: classes, cx: x, cy: y, r: 12 });
       add(g, 'text', { class: 'strength', x, y: y + 5 }).textContent = String(piece.strength);
-      add(g, 'title', {}).textContent = cfg.unitNames[piece.strength - 1];
+      const wage = cfg.rules.upkeep ? ` (onderhoud ${cfg.wages[piece.strength - 1]})` : '';
+      add(g, 'title', {}).textContent = cfg.unitNames[piece.strength - 1] + wage;
     }
     g.addEventListener('click', () => onSelect(k));
   }

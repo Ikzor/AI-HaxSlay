@@ -1,7 +1,7 @@
 import { config } from './config/gameConfig';
 import { buyCastle, buyUnit, castleTargets, moveUnit, unitTargets } from './rules/actions';
 import { endTurn, newGame, winner } from './rules/game';
-import { income, territoryAt } from './rules/territories';
+import { income, territoryAt, upkeep } from './rules/territories';
 import type { GameState } from './rules/types';
 import { renderMap } from './ui/render';
 import './ui/style.css';
@@ -77,14 +77,23 @@ function draw(): void {
     info.textContent = 'Klik op een gebied of op een eenheid.';
   } else if (!t.capital) {
     info.textContent = `${config.players[t.owner].name}: los stukje land zonder hoofdstad, dus geen inkomen.`;
+    if (upkeep(t, state.hexes, config) > 0) {
+      info.textContent += ' Eenheden hier kunnen niet betaald worden en gaan dood.';
+    }
   } else {
+    const gain = income(t, state.hexes, config);
+    const wages = upkeep(t, state.hexes, config);
     info.textContent =
-      `${config.players[t.owner].name}: ${t.hexes.length} hexen, ` +
-      `${t.money} goud, inkomen ${income(t, state.hexes, config)} per beurt.`;
+      `${config.players[t.owner].name}: ${t.hexes.length} hexen, ${t.money} goud, ` +
+      `inkomen ${gain}, onderhoud ${wages} per beurt.`;
+    if (t.owner === state.currentPlayer && wages > 0 && t.money + gain < wages) {
+      info.textContent += ' Let op: bij je volgende beurt is dit niet te betalen!';
+    }
   }
-  if (state.round === 1 && !config.attackInFirstRound) {
+  if (state.round === 1 && !config.rules.attackInFirstRound) {
     info.textContent += ' Aanvallen kan vanaf ronde 2.';
   }
+  byId('notices').textContent = state.notices.join(' ');
 }
 
 function buy(item: 'new-unit' | 'castle'): void {

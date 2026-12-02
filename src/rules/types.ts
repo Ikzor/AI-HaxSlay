@@ -9,6 +9,8 @@ export interface Hex {
   owner: number;
   tree: boolean;
   piece?: Piece;
+  /** Een graf wordt aan het begin van de volgende eigen beurt een boom. */
+  grave?: boolean;
 }
 
 export interface Territory {
@@ -25,4 +27,8 @@ export interface GameState {
   territories: Territory[];
   currentPlayer: number;
   round: number;
+  /** Toestand van de toevalsgenerator (voor boomgroei); hoort bij de stand zodat 'ongedaan maken' klopt. */
+  random: number;
+  /** Berichten over wat er aan het begin van deze beurt gebeurde. */
+  notices: string[];
 }

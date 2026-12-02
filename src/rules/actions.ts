@@ -27,7 +27,7 @@ export function unitTargets(
   strength: number,
 ): Set<string> {
   const targets = new Set<string>();
-  const mayAttack = cfg.attackInFirstRound || state.round > 1;
+  const mayAttack = cfg.rules.attackInFirstRound || state.round > 1;
 
   for (const k of from.hexes) {
     const hex = state.hexes.get(k)!;
@@ -54,7 +54,7 @@ export function castleTargets(state: GameState, from: Territory): Set<string> {
   return new Set(
     from.hexes.filter((k) => {
       const hex = state.hexes.get(k)!;
-      return k !== from.capital && !hex.tree && !hex.piece;
+      return k !== from.capital && !hex.tree && !hex.piece && !hex.grave;
     }),
   );
 }
@@ -79,6 +79,7 @@ function place(
   const moved = attack || hex.tree;
   hex.owner = from.owner;
   hex.tree = false;
+  delete hex.grave;
   hex.piece = { type: 'unit', strength, moved };
   if (attack) state.territories = updateTerritories(state.territories, state.hexes, cfg);
 }

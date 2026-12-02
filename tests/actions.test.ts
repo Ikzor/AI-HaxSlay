@@ -13,7 +13,8 @@ function row(owners: string, round = 2): GameState {
   const hexes = new Map(
     [...owners].map((o, q) => [key(q, 0), { q, r: 0, owner: Number(o), tree: false }]),
   );
-  return { hexes, territories: createTerritories(hexes, config), currentPlayer: 0, round };
+  const territories = createTerritories(hexes, config);
+  return { hexes, territories, currentPlayer: 0, round, random: 1, notices: [] };
 }
 const at = (s: GameState, q: number) => s.hexes.get(key(q, 0))!;
 const land = (s: GameState, q: number) => territoryAt(s.territories, key(q, 0))!;
@@ -41,9 +42,17 @@ describe('verdediging', () => {
     expect(unitTargets(s, config, land(s, 0), 3).has(key(3, 0))).toBe(true);
   });
 
-  it('in ronde 1 kun je niet aanvallen', () => {
+  it('in ronde 1 mag je standaard al aanvallen', () => {
     const s = row('000111', 1);
-    expect(unitTargets(s, config, land(s, 0), 4).has(key(3, 0))).toBe(false);
+    expect(unitTargets(s, config, land(s, 0), 4).has(key(3, 0))).toBe(true);
+  });
+
+  it('met de regel uit kan dat in ronde 1 niet', () => {
+    const cfg = { ...config, rules: { ...config.rules, attackInFirstRound: false } };
+    const s = row('000111', 1);
+    expect(unitTargets(s, cfg, land(s, 0), 4).has(key(3, 0))).toBe(false);
+    s.round = 2;
+    expect(unitTargets(s, cfg, land(s, 0), 4).has(key(3, 0))).toBe(true);
   });
 });
 

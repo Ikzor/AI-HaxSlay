@@ -3,14 +3,20 @@
 Doel: spel op basis van Slay (1995), zelf uit te breiden. Eigen naam en graphics.
 
 ## Opzet
-- `src/config` getallen en spelers
+- `src/config` getallen, spelers en de regelset (klassiek / uitgebreid)
 - `src/rules` spellogica, zonder scherm-code
 - `src/ui` tekenen (SVG) en stijl
 - `src/ai` computerspelers (later)
 - `tests` controle van de regels
 
 ## Status
-Versie 0.2: kopen, bewegen, aanvallen, samenvoegen, veroveren, ongedaan maken.
+Versie 0.3: klassieke regels compleet: onderhoud, bankroet met graven, boomgroei.
 
-## Volgende stap
-Onderhoud, graven en boomgroei.
+## Plan
+4. Startscherm en new game menu (spelers, klassiek of uitgebreid, losse regels)
+5. Computerspelers
+6. Statistieken en ranks voor eenheden, gebouwen en hoofdstad (exp telt op bij samenvoegen)
+7. Crates, gebouwen en tech tree (uitgebreide regels)
+Later, alleen als de basis goed voelt: skill trees, items, hero's.
+
+Uitgangspunt: simpel en overzichtelijk. Elke nieuwe regel is een schakelaar.
