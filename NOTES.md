@@ -10,8 +10,7 @@ Doel: spel op basis van Slay (1995), zelf uit te breiden. Eigen naam en graphics
 - `tests` controle van de regels
 
 ## Status
-Versie 0.1: kaart, gebieden, hoofdsteden, inkomen, beurten.
+Versie 0.2: kopen, bewegen, aanvallen, samenvoegen, veroveren, ongedaan maken.
 
 ## Volgende stap
-Kopen, bewegen, aanvallen en samenvoegen. Daarbij ook: gebieden die
-samenvloeien (geld optellen) of splitsen (nieuwe hoofdstad).
+Onderhoud, graven en boomgroei.

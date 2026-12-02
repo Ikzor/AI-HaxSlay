@@ -8,10 +8,18 @@ export const config = {
   treeChance: 0.06,
   /** Een gebied krijgt vanaf deze grootte een hoofdstad. */
   minTerritorySize: 2,
-  /** Munten per hex zonder boom, per beurt. */
+  /** Goud per hex zonder boom, per beurt. */
   incomePerHex: 1,
-  /** Aanname: startgeld per hex van een gebied. Nog vergelijken met het origineel. */
-  startMoneyPerHex: 5,
+  /** Eigen regel: startgoud per hex van een gebied (bomen tellen mee). */
+  startMoneyPerHex: 4,
+  unitCost: 10,
+  castleCost: 15,
+  /** Eenheden van sterkte 1 tot en met 4. */
+  unitNames: ['Boer', 'Speerman', 'Ridder', 'Baron'],
+  capitalDefence: 1,
+  castleDefence: 2,
+  /** Volgens de originele helptekst kun je in de eerste beurt niet aanvallen. */
+  attackInFirstRound: false,
   players: [
     { name: 'Groen', color: '#5b9b47' },
     { name: 'Geel', color: '#d9b53f' },

@@ -5,6 +5,16 @@ header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 h1 { font-size: 1.1rem; margin: 0; flex: 1; display: flex; gap: 10px; align-items: center; }
 #swatch { width: 18px; height: 18px; border-radius: 4px; border: 2px solid #fff; flex: none; }
 button { font: inherit; padding: 8px 14px; border: 0; border-radius: 6px; background: #eef3ef; color: #17394a; cursor: pointer; }
+nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+button:disabled { opacity: 0.4; cursor: default; }
+button.active { background: #ffd95e; }
+.castle { fill: #e8e2d2; stroke: #222; stroke-width: 1.5; }
+.unit { fill: #cfcfcf; stroke: #222; stroke-width: 1.5; }
+.unit.ready { fill: #fff; stroke-width: 3; }
+.unit.held { fill: #ffd95e; }
+.strength { font-size: 14px; font-weight: 800; text-anchor: middle; fill: #111; pointer-events: none; }
+.target { fill: #fff; stroke: #111; stroke-width: 1.5; pointer-events: none; }
+.target.attack { fill: #111; stroke: #fff; }
 #map { display: block; width: 100%; max-height: 75vh; margin: 12px 0; }
 .hex { cursor: pointer; }
 .hex polygon { stroke: #17394a; stroke-width: 1.5; }
