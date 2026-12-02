@@ -28,6 +28,8 @@ export function renderMap(
   state: GameState,
   cfg: GameConfig,
   selected: string | null,
+  targets: Set<string>,
+  held: string | null,
   onSelect: (key: string) => void,
 ): void {
   svg.replaceChildren();
@@ -54,7 +56,29 @@ export function renderMap(
       add(g, 'path', { class: 'tree', d: `M${x} ${y - 13}L${x + 10} ${y + 7}H${x - 10}Z` });
       add(g, 'rect', { class: 'trunk', x: x - 2, y: y + 7, width: 4, height: 5 });
     }
+    const piece = hex.piece;
+    if (piece?.type === 'castle') {
+      add(g, 'path', {
+        class: 'castle',
+        d: `M${x - 11} ${y + 10}V${y - 11}h5v5h3.5v-5h5v5h3.5v-5h5V${y + 10}Z`,
+      });
+    }
+    if (piece?.type === 'unit') {
+      const ready = !piece.moved && hex.owner === state.currentPlayer;
+      const classes = ['unit', ready ? 'ready' : '', held === k ? 'held' : ''].join(' ');
+      add(g, 'circle', { class: classes, cx: x, cy: y, r: 12 });
+      add(g, 'text', { class: 'strength', x, y: y + 5 }).textContent = String(piece.strength);
+      add(g, 'title', {}).textContent = cfg.unitNames[piece.strength - 1];
+    }
     g.addEventListener('click', () => onSelect(k));
+  }
+
+  // Mogelijke doelen als stippen bovenop de hexen.
+  for (const k of targets) {
+    const hex = state.hexes.get(k)!;
+    const [x, y] = centre(hex);
+    const attack = hex.owner !== state.currentPlayer;
+    add(svg, 'circle', { class: attack ? 'target attack' : 'target', cx: x, cy: y - 14, r: 4.5 });
   }
 
   // Hoofdsteden bovenop, met het geld erbij.

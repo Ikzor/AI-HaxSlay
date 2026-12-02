@@ -53,18 +53,16 @@ describe('gebieden', () => {
 });
 
 describe('beurten', () => {
-  it('betaalt inkomen vanaf ronde 2, aan het begin van de eigen beurt', () => {
+  it('geeft 4 startgoud per hex en inkomen vanaf de eerste eigen beurt', () => {
     let state = newGame(config, 1);
-    const start = state.territories.map((t) => t.money);
-    for (let i = 1; i < config.players.length; i++) state = endTurn(state, config);
-    expect(state.territories.map((t) => t.money)).toEqual(start);
-
+    const expected = (paid: number[]) =>
+      state.territories.map((t) =>
+        t.capital
+          ? t.hexes.length * 4 + (paid.includes(t.owner) ? income(t, state.hexes, config) : 0)
+          : 0,
+      );
+    expect(state.territories.map((t) => t.money)).toEqual(expected([0]));
     state = endTurn(state, config);
-    expect(state.round).toBe(2);
-    expect(state.currentPlayer).toBe(0);
-    state.territories.forEach((t, i) => {
-      const extra = t.owner === 0 ? income(t, state.hexes, config) : 0;
-      expect(t.money).toBe(start[i] + extra);
-    });
+    expect(state.territories.map((t) => t.money)).toEqual(expected([0, 1]));
   });
 });
