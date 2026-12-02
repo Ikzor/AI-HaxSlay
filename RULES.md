@@ -5,7 +5,7 @@
 - Aangrenzende hexen met dezelfde kleur vormen een gebied.
 - Een gebied van 2 of meer hexen heeft een hoofdstad met een eigen kas.
 - Begin van je beurt: eerst inkomen (1 goud per hex zonder boom), daarna onderhoud.
-- Kopen: boer 10 goud, kasteel 15 goud.
+- Kopen: boer 10 goud, kasteel 15 goud. Klik de eenheidsknop vaker voor een sterkere eenheid (speerman 20, ridder 30, baron 40).
 - Eenheden: boer (1), speerman (2), ridder (3), baron (4). Samenvoegen telt de sterktes op, maximaal 4.
 - Onderhoud per beurt: 2 / 6 / 18 / 54. Kasteel en hoofdstad kosten niets.
 - Kan een gebied het onderhoud niet betalen, dan sterven al zijn eenheden en komen er graven.
@@ -27,6 +27,7 @@ In `src/config/gameConfig.ts` staat `rules` met schakelaars: `attackInFirstRound
 - Computerspelers.
 
 ## Aannames, nog vergelijken met het origineel
+- Een sterkere eenheid kopen kost niveau × 10 goud (de prijs van de echte Slay-menu's is niet bekend).
 - Kan een gebied niet betalen: het goud blijft staan (er wordt niets betaald).
 - Een gebied zonder hoofdstad (1 hex) kan niets betalen: eenheden daar sterven.
 - Een graf telt als gewone grond: je mag er overheen lopen, het geeft inkomen, geen kasteel erop.

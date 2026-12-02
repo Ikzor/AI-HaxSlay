@@ -106,13 +106,24 @@ export function moveUnit(state: GameState, cfg: GameConfig, from: string, to: st
   return next;
 }
 
-export function buyUnit(state: GameState, cfg: GameConfig, at: string, to: string): GameState {
+/** Koopt een eenheid van sterkte 'level' (1 = boer). Kosten: level keer de prijs van een boer. */
+export function buyUnit(
+  state: GameState,
+  cfg: GameConfig,
+  at: string,
+  to: string,
+  level = 1,
+): GameState {
+  if (!Number.isInteger(level) || level < 1 || level > cfg.unitNames.length) {
+    throw new Error('Onbekend niveau.');
+  }
   const next = structuredClone(state);
   const territory = ownTerritory(next, at);
-  if (!territory.capital || territory.money < cfg.unitCost) throw new Error('Niet genoeg goud.');
-  if (!unitTargets(next, cfg, territory, 1).has(to)) throw new Error('Daar kan de boer niet heen.');
-  territory.money -= cfg.unitCost;
-  place(next, cfg, territory, 1, to);
+  const cost = cfg.unitCost * level;
+  if (!territory.capital || territory.money < cost) throw new Error('Niet genoeg goud.');
+  if (!unitTargets(next, cfg, territory, level).has(to)) throw new Error('Daar kan deze eenheid niet heen.');
+  territory.money -= cost;
+  place(next, cfg, territory, level, to);
   return next;
 }
 

@@ -11,6 +11,7 @@ Doel: spel op basis van Slay (1995), zelf uit te breiden. Eigen naam en graphics
 
 ## Status
 Versie 0.3: klassieke regels compleet: onderhoud, bankroet met graven, boomgroei.
+Versie 0.3.1: scherm: beurtbanner, knipperende ringen, gebiedsrand, zijpaneel met overzicht, sterkere eenheid kopen.
 
 ## Plan
 4. Startscherm en new game menu (spelers, klassiek of uitgebreid, losse regels)

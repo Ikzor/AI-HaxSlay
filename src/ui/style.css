@@ -1,13 +1,54 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: #17394a; color: #eef3ef; }
-main { max-width: 1000px; margin: 0 auto; padding: 16px; }
-header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-h1 { font-size: 1.1rem; margin: 0; flex: 1; display: flex; gap: 10px; align-items: center; }
-#swatch { width: 18px; height: 18px; border-radius: 4px; border: 2px solid #fff; flex: none; }
+main { max-width: 1200px; margin: 0 auto; padding: 16px; }
 button { font: inherit; padding: 8px 14px; border: 0; border-radius: 6px; background: #eef3ef; color: #17394a; cursor: pointer; }
-nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 button:disabled { opacity: 0.4; cursor: default; }
 button.active { background: #ffd95e; }
+p { margin: 8px 0 0; }
+
+/* Beurtbanner in de kleur van de speler die aan de beurt is */
+#banner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: 12px; border: 3px solid rgba(255, 255, 255, 0.85); }
+#banner-name { font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
+#banner-sub { opacity: 0.85; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+#banner button { background: rgba(255, 255, 255, 0.92); color: #17394a; }
+#banner button:disabled { opacity: 0.5; }
+#end-turn.ready { background: #ffd95e; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8); font-weight: 700; }
+#notices { margin: 8px 0 0; min-height: 1.3em; color: #ffd95e; }
+
+/* Kaart en zijpaneel */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+#map { display: block; width: 100%; max-height: 78vh; }
+aside { display: flex; flex-direction: column; gap: 12px; }
+.card { background: #0f2a38; border-radius: 10px; padding: 12px 14px; }
+.card h2 { margin: 0 0 8px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em; opacity: 0.7; }
+.meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#seed { opacity: 0.7; white-space: nowrap; }
+
+.todo { display: block; width: 100%; margin-bottom: 8px; text-align: left; background: #ffd95e; font-weight: 600; }
+.todo.done { background: #2f5a45; color: #eef3ef; font-weight: 400; cursor: default; }
+#todo-hint, #buy-hint { font-size: 0.9rem; opacity: 0.85; }
+
+#area .head { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 8px; }
+#area .swatch { width: 16px; height: 16px; border-radius: 4px; border: 2px solid #fff; flex: none; }
+#area .row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+#area .row span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#area .strong { font-weight: 700; }
+#area .plus span:last-child { color: #8fe0a0; }
+#area .minus span:last-child { color: #ff9c8a; }
+#area .total { border-top: 1px solid rgba(255, 255, 255, 0.3); margin-top: 4px; padding-top: 6px; }
+#area .bad { color: #ff9c8a; }
+#area .warn { margin: 6px 0 0; color: #ff9c8a; font-weight: 600; }
+.buy { display: flex; gap: 8px; margin-top: 12px; }
+.buy button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.buy .sub { font-size: 0.75rem; opacity: 0.75; }
+
+/* Kaart */
+.hex { cursor: pointer; }
+.hex polygon { stroke: #17394a; stroke-width: 1.5; }
+.tree { fill: #1f4a2b; }
+.trunk { fill: #4a3020; }
 .castle { fill: #e8e2d2; stroke: #222; stroke-width: 1.5; }
 .unit { fill: #cfcfcf; stroke: #222; stroke-width: 1.5; }
 .unit.ready { fill: #fff; stroke-width: 3; }
@@ -15,19 +56,22 @@ button.active { background: #ffd95e; }
 .strength { font-size: 14px; font-weight: 800; text-anchor: middle; fill: #111; pointer-events: none; }
 .target { fill: #fff; stroke: #111; stroke-width: 1.5; pointer-events: none; }
 .target.attack { fill: #111; stroke: #fff; }
-#map { display: block; width: 100%; max-height: 75vh; margin: 12px 0; }
-.hex { cursor: pointer; }
-.hex polygon { stroke: #17394a; stroke-width: 1.5; }
-.hex .highlight { fill: #fff; fill-opacity: 0.38; stroke: #fff; }
-.tree { fill: #1f4a2b; }
-.trunk { fill: #4a3020; }
 .capital { pointer-events: none; }
 .capital path { fill: #fff; stroke: #222; }
 .capital text { font-size: 11px; font-weight: 700; text-anchor: middle; fill: #111; stroke: #fff; stroke-width: 3; paint-order: stroke; }
-footer { display: flex; justify-content: space-between; gap: 12px; }
-#seed { opacity: 0.7; white-space: nowrap; }
 .palm { fill: #3f8f4a; stroke: #1f4a2b; stroke-width: 1; }
 .palm-trunk { stroke: #6b4a2b; stroke-width: 3; stroke-linecap: round; }
 .grave { fill: #c9ccd1; stroke: #222; stroke-width: 1.5; }
 .grave-cross { stroke: #222; stroke-width: 1.5; fill: none; }
-#notices { margin: 8px 0 0; min-height: 1.3em; color: #ffd95e; }
+
+/* Rand om het gekozen gebied */
+.outline-back { stroke: #111; stroke-width: 7; stroke-linecap: round; pointer-events: none; }
+.outline-front { stroke: #fff; stroke-width: 3.5; stroke-linecap: round; pointer-events: none; }
+
+/* Knipperende ringen: eenheden die nog kunnen handelen en hoofdsteden die nog iets kunnen kopen */
+.ring-back, .ring-front { fill: none; pointer-events: none; }
+.ring-back { stroke: #111; stroke-width: 5; }
+.ring-front { stroke: #fff; stroke-width: 2.5; }
+.pulse { animation: pulse 1.3s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.1; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
